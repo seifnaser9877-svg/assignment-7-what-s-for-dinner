@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>What's For Dinner</title>
+  <link rel="stylesheet" href="webfonts/icons.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <header>
+    <div class="container">
+      <div class="brand">
+        <i class="utensils" aria-hidden="true"></i>
+        <div>
+          <h1>What's For Dinner</h1>
+          <p>Your daily meal inspiration</p>
+        </div>
+      </div>
+      <button class="menu" aria-label="Menu" aria-expanded="false" onclick="toggleMenu()"><i class="bars"
+          aria-hidden="true"></i></button>
+      <nav>
+        <button aria-label="Saved Recipes" title="Saved Recipes" onclick="openList('Saved Recipes', saved)"><i
+            class="bookmark" aria-hidden="true"></i><span>Saved Recipes</span></button>
+        <button aria-label="Recent" title="Recent" onclick="openList('Recent', recent)"><i class="history"
+            aria-hidden="true"></i><span>Recent</span></button>
+        <button aria-label="Settings" title="Settings" onclick="openDialog('settings')"><i class="gear"
+            aria-hidden="true"></i><span>Settings</span></button>
+        <button title="Profile" onclick="openDialog('profile')"><img src="image/avatar.jpg"
+            alt="Profile"><span>Profile</span></button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <article>
+      <div class="photo">
+        <img id="picture" alt="">
+        <div class="rating">
+          <i class="star" aria-hidden="true"></i>
+          <strong id="rating"></strong>
+          <span id="reviews"></span>
+        </div>
+        <div class="stats">
+          <div><i class="clock" aria-hidden="true"></i>
+            <p>Prep Time</p><strong id="prep"></strong>
+          </div>
+          <div><i class="burner" aria-hidden="true"></i>
+            <p>Cook Time</p><strong id="cook"></strong>
+          </div>
+          <div><i class="users" aria-hidden="true"></i>
+            <p>Servings</p><strong id="servings"></strong>
+          </div>
+        </div>
+      </div>
+
+      <div class="details">
+        <div class="intro">
+          <div aria-live="polite">
+            <div class="badges"><span id="level"></span><span id="cuisine"></span></div>
+            <h2 id="name"></h2>
+            <p id="description"></p>
+          </div>
+          <div class="actions">
+            <button id="save" title="Save recipe" aria-label="Save recipe" onclick="toggleSave()"><i class="bookmark"
+                aria-hidden="true"></i></button>
+            <button title="Share recipe" aria-label="Share recipe" onclick="shareRecipe()"><i class="share"
+                aria-hidden="true"></i></button>
+          </div>
+        </div>
+
+        <div id="warning" hidden>
+          <i class="warning" aria-hidden="true"></i>
+          <div>
+            <strong>Extended Preparation Time</strong>
+            <p>This recipe requires more than 45 minutes to prepare. Plan accordingly!</p>
+          </div>
+        </div>
+
+        <div class="tabs">
+          <button onclick="showTab(0)"><i class="list" aria-hidden="true"></i>Ingredients</button>
+          <button onclick="showTab(1)"><i class="book" aria-hidden="true"></i>Instructions</button>
+          <button onclick="showTab(2)"><i class="chart" aria-hidden="true"></i>Nutrition</button>
+          <button onclick="showTab(3)"><i class="bulb" aria-hidden="true"></i>Chef's Tips</button>
+        </div>
+
+        <div class="content" tabindex="0" aria-label="Recipe details">
+          <ol id="ingredients"></ol>
+          <ol id="instructions" hidden></ol>
+          <div id="nutrition" hidden>
+            <div><i class="fire" aria-hidden="true"></i>Calories<strong id="calories"></strong></div>
+            <div><i class="dumbbell" aria-hidden="true"></i>Protein<strong id="protein"></strong></div>
+            <div><i class="wheat" aria-hidden="true"></i>Carbohydrates<strong id="carbs"></strong></div>
+            <div><i class="drop" aria-hidden="true"></i>Fat<strong id="fat"></strong></div>
+            <div><i class="plant" aria-hidden="true"></i>Fiber<strong id="fiber"></strong></div>
+            <div><i class="cube" aria-hidden="true"></i>Sodium<strong id="sodium"></strong></div>
+          </div>
+          <ul id="tips" hidden></ul>
+        </div>
+        <footer>
+          <button class="primary" onclick="randomMeal()"><i class="rotate" aria-hidden="true"></i>Try Another
+            Recipe</button>
+        </footer>
+      </div>
+    </article>
+  </main>
+
+  <dialog id="collection">
+    <button class="close" aria-label="Close" onclick="this.parentElement.close()"><i class="cross"
+        aria-hidden="true"></i></button>
+    <h3 id="listTitle"></h3>
+    <div id="mealList"></div>
+  </dialog>
+  <dialog id="settings">
+    <button class="close" aria-label="Close" onclick="this.parentElement.close()"><i class="cross"
+        aria-hidden="true"></i></button>
+    <h3>Settings</h3>
+    <label><input id="quick" type="checkbox"> Suggest only meals ready in 45 minutes or less</label>
+    <button class="primary" onclick="applySettings()">Apply</button>
+  </dialog>
+  <dialog id="profile">
+    <button class="close" aria-label="Close" onclick="this.parentElement.close()"><i class="cross"
+        aria-hidden="true"></i></button>
+    <h3>Profile</h3>
+    <img src="image/avatar.jpg" alt="Profile">
+    <p id="summary"></p>
+    <button class="primary" onclick="openList('Saved Recipes', saved)">Saved Recipes</button>
+  </dialog>
+  <dialog id="shareBox">
+    <button class="close" aria-label="Close" onclick="this.parentElement.close()"><i class="cross"
+        aria-hidden="true"></i></button>
+    <h3>Share recipe</h3>
+    <textarea id="recipeText" rows="8" readonly aria-label="Recipe to share"></textarea>
+    <button class="primary" id="copy" onclick="copyRecipe()">Copy recipe</button>
+  </dialog>
+
+  <script src="script.js"></script>
+</body>
+
+</html>

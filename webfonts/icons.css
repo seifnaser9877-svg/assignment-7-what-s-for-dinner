@@ -1,0 +1,26 @@
+/* Font Awesome Free 6.7.2 — https://fontawesome.com/license/free */
+@font-face { font-family: Icons; src: url("fa-solid-900.woff2") format("woff2"); }
+i { font-family: Icons; font-style: normal; }
+.utensils::before { content: "\f2e7"; }
+.bookmark::before { content: "\f02e"; }
+.history::before { content: "\f1da"; }
+.gear::before { content: "\f013"; }
+.bars::before { content: "\f0c9"; }
+.star::before { content: "\f005"; }
+.clock::before { content: "\f017"; }
+.burner::before { content: "\e4f1"; }
+.users::before { content: "\f0c0"; }
+.share::before { content: "\f1e0"; }
+.warning::before { content: "\f071"; }
+.list::before { content: "\f0ae"; }
+.book::before { content: "\f518"; }
+.chart::before { content: "\f200"; }
+.bulb::before { content: "\f0eb"; }
+.rotate::before { content: "\f021"; }
+.fire::before { content: "\f06d"; }
+.dumbbell::before { content: "\f44b"; }
+.wheat::before { content: "\e2cd"; }
+.drop::before { content: "\f043"; }
+.plant::before { content: "\f4d8"; }
+.cube::before { content: "\f1b2"; }
+.cross::before { content: "\f00d"; }
